@@ -1,0 +1,30 @@
+name: Mobile QA Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate repository structure
+        shell: bash
+        run: |
+          test -f README.md
+          test -f maestro/parent_booking.yaml
+          test -f scripts/accessibility-audit.md
+          test -f scripts/performance-profile.md
+
+      - name: YAML syntax check
+        uses: ibiqlik/action-yamllint@v3
+        with:
+          file_or_dir: maestro
+
+      - name: Report
+        run: echo "Repository quality checks passed. Mobile execution requires an app build/device environment."

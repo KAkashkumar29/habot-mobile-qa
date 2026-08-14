@@ -1,0 +1,16 @@
+# Reference Maestro flow for the Parent -> Find LSA -> Book LSA journey.
+# Update selectors/text to match the actual application under test.
+# Do not claim this flow was executed unless it is run against a real build.
+
+appId: com.habotconnect.parent
+---
+- launchApp
+- assertVisible: "Find an LSA"
+- tapOn: "Find an LSA"
+- assertVisible: "Learning Support Assistants"
+- tapOn:
+    text: "Book"
+    index: 0
+- assertVisible: "Booking"
+- tapOn: "Confirm Booking"
+- assertVisible: "Booking Confirmed"
